@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAR Weekly Review</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>SAR Weekly Review</h1>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#quality">Data quality</a>
+      <a href="#enquiries">Enquiries</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="dashboard" class="page">
+      <form id="filters" class="filters"></form>
+      <p id="scope" class="muted"></p>
+      <div id="kpis" class="kpis"></div>
+      <div id="attention" class="attention"></div>
+      <h2>Zones</h2>
+      <p class="muted">Zone and branch tables ignore the zone, branch and salesperson filters so you can always compare. Click a row to filter.</p>
+      <div id="zones" class="scroll"></div>
+      <h2>Branches</h2>
+      <div id="branches" class="scroll"></div>
+      <h2>Salespeople</h2>
+      <div id="people" class="scroll"></div>
+      <h2 id="exceptions-title">Exceptions</h2>
+      <div id="tabs" class="tabs"></div>
+      <div id="exceptions" class="scroll"></div>
+    </section>
+
+    <section id="quality" class="page" hidden></section>
+
+    <section id="enquiries" class="page" hidden>
+      <h2>New enquiry</h2>
+      <form id="enquiry-form" class="grid">
+        <label>Customer<input name="customer" required></label>
+        <label>Contact (name, phone or email)<input name="contact" required></label>
+        <label>Salesperson<input name="salesperson" required list="salesperson-list"></label>
+        <label>Mode<select name="mode"><option>Sea</option><option>Air</option></select></label>
+        <label>Origin<input name="origin" required placeholder="e.g. INNSA"></label>
+        <label>Destination<input name="destination" required placeholder="e.g. NLRTM"></label>
+        <label>Expected volume<input name="volume" required placeholder="e.g. 2 x 40ft, or 500 kg"></label>
+        <label>Follow-up date<input name="followUp" type="date" required></label>
+        <button type="submit">Add enquiry</button>
+        <datalist id="salesperson-list"></datalist>
+      </form>
+      <h2>Follow-ups</h2>
+      <div id="due" class="attention"></div>
+      <h2>All enquiries</h2>
+      <div id="enquiry-list" class="scroll"></div>
+      <p class="muted">Saved in this browser only (localStorage). Clearing browser data removes it.</p>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/enquiries.js"></script>
+</body>
+</html>
