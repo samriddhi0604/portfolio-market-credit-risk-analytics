@@ -31,6 +31,7 @@ It is a static folder. On Netlify or Vercel, import the repository, set the root
 | `js/app.js` | Dashboard and data quality pages |
 | `js/enquiries.js`, `js/followups.js` | Enquiry tracker |
 | `data/shipments.csv` | The file as received, unedited |
+| `data/shipments_cleaned.csv` | Snapshot for cross-checking: every row with original and cleaned values. The app does not read it |
 
 The browser reads the raw CSV and cleans it on load, so the report and the
 dashboard come from the same code and cannot drift apart.
